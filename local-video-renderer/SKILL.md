@@ -76,6 +76,14 @@ ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -o
 - `text`：通用图文，用 `lines` 自定义文本、位置、颜色、emoji
 - `outro`：结尾标语 + 徽章 + 行动号召
 
+## 图片背景（可选）
+
+场景支持 `image` 字段指定本地图片（相对 spec 目录），铺满画面并居中裁切，`image_dim` 控制暗化程度以保证文字可读。可用 ComfyUI 等本地工具先生成人物或场景插画，再作为视频背景，适合对画面质量较高的宣传类视频。
+
+## 人物图层（可选）
+
+需要在画面里出现人物时，用顶层 `characters` 定义角色，再在场景中用 `characters` 数组引用。内置三种本地绘制的国风剪影：`ancient`（古人）、`modern`（现代人）、`zaojun`（灶君），无需图片素材、不消耗额外资源；也可用 `path` 指定透明 PNG。支持淡入淡出、轻微浮动和位置覆盖。人物画在文字下层，适合古今对照、人物讲解类视频。字段见 `references/spec_schema.md`。
+
 详细字段与示例见 `references/spec_schema.md`；异常排查见 `references/troubleshooting.md`。
 
 ## 资源

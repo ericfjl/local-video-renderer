@@ -10,6 +10,7 @@
   "theme": {},
   "voice": {},
   "bgm": {},
+  "characters": {},
   "scenes": [],
   "narration": []
 }
@@ -56,7 +57,10 @@
 
 数组，按时间顺序。所有场景需覆盖 `0` 到 `meta.duration`，不重叠。
 
-通用字段：`type`、`start`、`end`。
+通用字段：`type`、`start`、`end`、`image`、`image_dim`。
+
+- `image`：场景背景图片路径（相对 spec 目录解析），会铺满画面并居中裁切，适合放 ComfyUI/AI 生成的人物或场景插画
+- `image_dim`：背景暗化程度 0~1，数值越大文字越清晰，建议人物场景 0.25~0.35、文字密集场景 0.5~0.6
 
 ### intro（开场）
 
@@ -97,6 +101,47 @@
 | emoji | 结尾表情 |
 | cta | 行动号召 |
 | footnote | 脚注 |
+
+## characters（人物图层，可选）
+
+人物图层在场景文字之前绘制，因此文字卡片会盖在人物上方。内置三种本地绘制的国风剪影，无需图片素材：`ancient`（古人）、`modern`（现代人）、`zaojun`（灶君）。也可用 `path` 指定透明 PNG（相对 spec 目录解析；非透明图会按四角颜色自动去背）。
+
+顶层 `characters` 定义角色模板：
+
+| 字段 | 说明 |
+|---|---|
+| kind | 内置剪影类型：ancient / modern / zaojun |
+| path | 自定义 PNG 路径，优先级高于 kind |
+| x / y | 角色中心点坐标（像素） |
+| size | 角色高度（像素），宽度按比例 |
+| alpha | 基础透明度 0~1 |
+| float | 上下浮动幅度（像素） |
+| mirror | 是否水平翻转 |
+
+每个场景用 `characters` 数组引用角色：
+
+| 字段 | 说明 |
+|---|---|
+| id | 顶层 `characters` 中的键名 |
+| at / out | 相对本场景开始的出现/消失秒数 |
+| fade | 淡入淡出秒数，默认 0.6 |
+| 其他字段 | 可覆盖模板中的任意字段 |
+
+示例：
+
+```json
+"characters": {
+  "ancient": {"kind": "ancient", "x": 190, "y": 460, "size": 380},
+  "modern": {"kind": "modern", "x": 530, "y": 460, "size": 380},
+  "zaojun": {"kind": "zaojun", "x": 360, "y": 680, "size": 620, "alpha": 0.85}
+},
+"scenes": [
+  {"type": "text", "start": 6, "end": 22, "characters": [
+    {"id": "ancient", "at": 0, "out": 16},
+    {"id": "modern", "at": 8, "out": 16}
+  ]}
+]
+```
 
 ## narration
 

@@ -61,7 +61,7 @@ def build_context(spec):
     ctx = {
         'spec': spec, 'theme': theme, 'colors': colors,
         'W': W, 'H': H, 'FPS': FPS, 'DURATION': DURATION,
-        '_fonts': {}, '_texts': {}, '_font_files': {},
+        '_fonts': {}, '_texts': {}, '_font_files': {}, '_char_images': {}, 'spec_dir': '',
     }
     for key, names in theme.get('fonts', {}).items():
         ctx['_font_files'][key] = find_font_file(names)
@@ -290,7 +290,8 @@ def scene_outro(ctx, img, sc, lt, dur):
         paste_text(ctx, img, sc['emoji'], (W / 2, 830), 'emoji', 110,
                    color(ctx, 'white'), alpha=p4, scale=0.6 + 0.4 * ease(p4), emoji=True)
     p5 = seg(lt, 4.0 * S, 5.0 * S)
-    paste_text(ctx, img, sc.get('cta', ''), (W / 2, 980), 'cn_bold', 36, color(ctx, 'green'), alpha=p5)
+    paste_text(ctx, img, sc.get('cta', ''), (W / 2, 980), 'cn_bold', 36, color(ctx, 'green'),
+               alpha=p5, stroke=2, sf=(0, 0, 0, 255))
     p6 = seg(lt, 4.6 * S, 5.6 * S)
     paste_text(ctx, img, sc.get('footnote', ''), (W / 2, 1140), 'cn', 24, color(ctx, 'muted'), alpha=p6)
 
@@ -299,7 +300,8 @@ def scene_text(ctx, img, sc, lt, dur):
     W = ctx['W']
     if sc.get('title'):
         p = seg(lt, 0.3, 1.2)
-        paste_text(ctx, img, sc['title'], (W / 2, 300), 'cn_bold', 62, color(ctx, 'cyan'),
+        paste_text(ctx, img, sc['title'], (W / 2, sc.get('title_y', 300)), 'cn_bold',
+                   int(sc.get('title_size', 62)), color(ctx, 'cyan'),
                    alpha=p, scale=0.8 + 0.2 * ease(p), stroke=2, sf=(0, 0, 0, 255))
     for i, line in enumerate(sc.get('lines', [])):
         at = float(line.get('at', 0.8 + i * 2.5))
@@ -319,6 +321,159 @@ def scene_text(ctx, img, sc, lt, dur):
                    alpha=pp, scale=0.85 + 0.15 * ease(pp), stroke=1, sf=(0, 0, 0, 255))
 
 
+def _mix(a, b, r):
+    return tuple(int(a[i] * (1 - r) + b[i] * r) for i in range(3))
+
+
+def silhouette_base(ctx, kind):
+    """Draw a 300x480 cut-paper style character silhouette on transparent RGBA."""
+    im = Image.new('RGBA', (300, 480), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    gold = color(ctx, 'gold')
+    red = color(ctx, 'red')
+    robe = _mix(color(ctx, 'panel')[:3], gold[:3], 0.42)
+    dark = _mix(color(ctx, 'panel')[:3], (0, 0, 0), 0.35)
+    outline = (*gold[:3], 225)
+    halo = (*gold[:3], 44)
+
+    if kind == 'ancient':
+        d.ellipse([35, 20, 265, 250], fill=halo)
+        d.polygon([(120, 190), (180, 190), (240, 250), (268, 470), (32, 470), (60, 250)],
+                  fill=(*robe, 240), outline=outline, width=3)
+        d.line([(150, 222), (150, 462)], fill=(*gold[:3], 150), width=3)
+        d.polygon([(65, 250), (120, 195), (108, 330), (40, 350)],
+                  fill=(*robe, 240), outline=outline, width=3)
+        d.polygon([(235, 250), (180, 195), (192, 330), (260, 350)],
+                  fill=(*robe, 240), outline=outline, width=3)
+        d.ellipse([122, 85, 178, 155], fill=(*robe, 245), outline=outline, width=3)
+        d.rounded_rectangle([108, 50, 192, 92], radius=8, fill=(*dark, 245), outline=outline, width=3)
+        d.rectangle([132, 32, 168, 56], fill=(*dark, 245), outline=outline, width=3)
+        for i in range(5):
+            x = 130 + i * 10
+            d.rounded_rectangle([x, 275, x + 7, 375], radius=3, fill=(*gold[:3], 215))
+    elif kind == 'modern':
+        d.ellipse([35, 20, 265, 250], fill=halo)
+        d.polygon([(112, 195), (188, 195), (225, 235), (248, 470), (52, 470), (75, 235)],
+                  fill=(*robe, 240), outline=outline, width=3)
+        d.polygon([(75, 235), (112, 195), (100, 330), (55, 345)],
+                  fill=(*robe, 240), outline=outline, width=3)
+        d.polygon([(225, 235), (188, 195), (205, 330), (250, 345)],
+                  fill=(*robe, 240), outline=outline, width=3)
+        d.ellipse([124, 90, 176, 152], fill=(*robe, 245), outline=outline, width=3)
+        d.pieslice([118, 72, 182, 138], 180, 360, fill=(*dark, 250))
+        d.rounded_rectangle([196, 268, 224, 330], radius=6, fill=(*gold[:3], 235))
+        d.rounded_rectangle([201, 275, 219, 320], radius=3, fill=(56, 189, 248, 220))
+    elif kind == 'zaojun':
+        d.ellipse([15, 10, 285, 280], fill=(*gold[:3], 56))
+        d.ellipse([35, 30, 265, 260], fill=(*gold[:3], 28), outline=(*gold[:3], 120), width=2)
+        d.polygon([(115, 195), (185, 195), (255, 260), (285, 470), (15, 470), (45, 260)],
+                  fill=(*red[:3], 225), outline=outline, width=3)
+        d.line([(150, 222), (150, 465)], fill=(*gold[:3], 190), width=4)
+        d.polygon([(45, 260), (115, 195), (100, 350), (25, 370)],
+                  fill=(*red[:3], 225), outline=outline, width=3)
+        d.polygon([(255, 260), (185, 195), (200, 350), (275, 370)],
+                  fill=(*red[:3], 225), outline=outline, width=3)
+        d.ellipse([120, 95, 180, 160], fill=(*robe, 245), outline=outline, width=3)
+        d.rounded_rectangle([105, 55, 195, 100], radius=8, fill=(*red[:3], 240), outline=outline, width=3)
+        d.rounded_rectangle([62, 66, 108, 82], radius=6, fill=(*red[:3], 240), outline=outline, width=2)
+        d.rounded_rectangle([192, 66, 238, 82], radius=6, fill=(*red[:3], 240), outline=outline, width=2)
+        d.polygon([(133, 148), (167, 148), (162, 255), (150, 275), (138, 255)],
+                  fill=(245, 240, 225, 235), outline=(*gold[:3], 160), width=2)
+        d.rounded_rectangle([180, 285, 245, 365], radius=6, fill=(*gold[:3], 200), outline=outline, width=3)
+        d.line([(190, 305), (235, 305)], fill=(*dark, 220), width=3)
+        d.line([(190, 325), (235, 325)], fill=(*dark, 220), width=3)
+    else:
+        d.ellipse([60, 80, 240, 400], fill=(*robe, 200), outline=outline, width=3)
+    return im
+
+
+def character_image(ctx, cfg):
+    if cfg.get('path'):
+        key = ('path', cfg['path'])
+    else:
+        key = ('kind', cfg.get('kind', 'ancient'))
+    if key in ctx['_char_images']:
+        return ctx['_char_images'][key]
+    if cfg.get('path'):
+        p = cfg['path']
+        if not os.path.isabs(p):
+            p = os.path.join(ctx.get('spec_dir') or '.', p)
+        im = Image.open(p).convert('RGBA')
+        if im.getchannel('A').getextrema() == (255, 255):
+            corners = [im.getpixel((0, 0)), im.getpixel((im.width - 1, 0)),
+                       im.getpixel((0, im.height - 1)), im.getpixel((im.width - 1, im.height - 1))]
+            bg = tuple(sum(c[i] for c in corners) // 4 for i in range(3))
+            px = im.load()
+            for yy in range(im.height):
+                for xx in range(im.width):
+                    r, g, b, a = px[xx, yy]
+                    if abs(r - bg[0]) + abs(g - bg[1]) + abs(b - bg[2]) < 60:
+                        px[xx, yy] = (r, g, b, 0)
+    else:
+        im = silhouette_base(ctx, cfg.get('kind', 'ancient'))
+    ctx['_char_images'][key] = im
+    return im
+
+
+def draw_characters(ctx, img, sc, lt):
+    refs = sc.get('characters') or []
+    if not refs:
+        return
+    defs = ctx['spec'].get('characters', {})
+    W, H = ctx['W'], ctx['H']
+    for ref in refs:
+        cid = ref.get('id')
+        cfg = dict(defs.get(cid, {}) if cid else {})
+        for k in ('kind', 'path', 'x', 'y', 'size', 'alpha', 'float', 'mirror'):
+            if k in ref:
+                cfg[k] = ref[k]
+        at = float(ref.get('at', 0))
+        out = float(ref.get('out', 1e9))
+        fade = float(ref.get('fade', 0.6))
+        alpha = float(cfg.get('alpha', 1.0))
+        if lt < at or lt >= out:
+            continue
+        a = min(seg(lt, at, at + fade), seg(out - lt, 0, fade)) if fade > 0 else 1.0
+        a *= alpha
+        if a <= 0.005:
+            continue
+        im = character_image(ctx, cfg)
+        h = max(1, int(float(cfg.get('size', 420))))
+        w = max(1, int(h * im.width / im.height))
+        im = im.resize((w, h), Image.Resampling.LANCZOS)
+        if cfg.get('mirror'):
+            im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        x = float(cfg.get('x', W / 2))
+        y = float(cfg.get('y', H / 2)) + math.sin(lt * 1.2) * float(cfg.get('float', 0))
+        if a < 0.999:
+            im = im.copy()
+            im.putalpha(im.getchannel('A').point(lambda p: int(p * a)))
+        img.paste(im, (int(x - w / 2), int(y - h / 2)), im)
+
+
+def draw_background_image(ctx, img, sc, lt):
+    path = sc.get('image')
+    if not path:
+        return
+    key = ('bgimg', path)
+    if key not in ctx['_char_images']:
+        p = path
+        if not os.path.isabs(p):
+            p = os.path.join(ctx.get('spec_dir') or '.', p)
+        ctx['_char_images'][key] = Image.open(p).convert('RGBA')
+    src = ctx['_char_images'][key]
+    W, H = ctx['W'], ctx['H']
+    scale = max(W / src.width, H / src.height)
+    nw, nh = max(W, int(src.width * scale)), max(H, int(src.height * scale))
+    scaled = src.resize((nw, nh), Image.Resampling.LANCZOS)
+    left, top = (nw - W) // 2, (nh - H) // 2
+    img.paste(scaled.crop((left, top, left + W, top + H)), (0, 0))
+    dim = float(sc.get('image_dim', 0))
+    if dim > 0:
+        overlay = Image.new('RGBA', (W, H), (0, 0, 0, int(255 * min(1.0, dim))))
+        img.paste(overlay, (0, 0), overlay)
+
+
 SCENES = {
     'intro': scene_intro,
     'root-card': scene_root_card,
@@ -334,6 +489,8 @@ def render_frame(ctx, t):
         start = float(sc.get('start', 0))
         end = float(sc.get('end', ctx['DURATION']))
         if start <= t < end:
+            draw_background_image(ctx, img, sc, t - start)
+            draw_characters(ctx, img, sc, t - start)
             fn = SCENES.get(sc.get('type', 'text'), scene_text)
             fn(ctx, img, sc, t - start, end - start)
     if ctx['theme'].get('progress', True):
@@ -356,8 +513,9 @@ def ffmpeg_bin(name):
     raise RuntimeError('未找到 ' + name + '，请安装 ffmpeg 或设置环境变量 VIDEO_FFMPEG')
 
 
-def render_video(spec, out, fps=None, duration=None):
+def render_video(spec, out, fps=None, duration=None, spec_dir=None):
     ctx = build_context(spec)
+    ctx['spec_dir'] = spec_dir or ''
     FPS = int(fps or ctx['FPS'])
     DURATION = float(duration or ctx['DURATION'])
     total = int(FPS * DURATION)
@@ -390,7 +548,8 @@ def main():
     spec = load_json(args.spec)
     out = args.out or os.path.join(os.path.dirname(os.path.abspath(args.spec)),
                                    spec.get('meta', {}).get('output', 'silent.mp4'))
-    render_video(spec, out, args.fps, args.duration)
+    render_video(spec, out, args.fps, args.duration,
+                 os.path.dirname(os.path.abspath(args.spec)))
 
 
 if __name__ == '__main__':

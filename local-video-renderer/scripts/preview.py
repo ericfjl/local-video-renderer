@@ -16,6 +16,7 @@ def main():
     args = ap.parse_args()
     spec = rf.load_json(args.spec)
     ctx = rf.build_context(spec)
+    ctx['spec_dir'] = os.path.dirname(os.path.abspath(args.spec))
     out = args.out or os.path.join(os.path.dirname(os.path.abspath(args.spec)), '_preview')
     os.makedirs(out, exist_ok=True)
     n = max(1, args.per_scene)

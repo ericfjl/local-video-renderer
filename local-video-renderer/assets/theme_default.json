@@ -1,0 +1,25 @@
+{
+  "colors": {
+    "bg1": [8, 14, 32],
+    "bg2": [22, 16, 52],
+    "cyan": [56, 189, 248],
+    "purple": [167, 139, 250],
+    "green": [52, 211, 153],
+    "gold": [251, 191, 36],
+    "red": [251, 113, 133],
+    "white": [232, 238, 249],
+    "muted": [159, 176, 204],
+    "panel": [23, 35, 61],
+    "border": [42, 59, 96]
+  },
+  "fonts": {
+    "cn_bold": ["msyhbd.ttc", "NotoSansCJK-Bold.ttc", "NotoSansCJKsc-Bold.otf", "simhei.ttf"],
+    "cn": ["msyh.ttc", "NotoSansCJK-Regular.ttc", "NotoSansCJKsc-Regular.otf", "simsun.ttc"],
+    "en_bold": ["arialbd.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
+    "en": ["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
+    "emoji": ["seguiemj.ttf", "seguiemj.ttc", "NotoColorEmoji.ttf", "NotoEmoji-Regular.ttf"]
+  },
+  "glow": [14, 28, 52],
+  "particles": 70,
+  "progress": true
+}

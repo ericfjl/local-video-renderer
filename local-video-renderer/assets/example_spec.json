@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "title": "单词溯源趣味先导片",
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 60,
+    "output": "silent.mp4",
+    "final_output": "final.mp4"
+  },
+  "voice": {
+    "name": "zh-CN-XiaoxiaoNeural",
+    "rate": "+8%"
+  },
+  "bgm": {
+    "enabled": true,
+    "volume": 0.14,
+    "style": "soft"
+  },
+  "scenes": [
+    {
+      "type": "intro",
+      "start": 0,
+      "end": 6,
+      "label": "成人单词速记",
+      "headline": "850 个单词",
+      "question": "还在死记硬背？",
+      "question_emoji": "🙅",
+      "solution": "试试词根拆解法！",
+      "solution_emoji": "✨",
+      "highlight": "1 个词根  →  5+ 个单词",
+      "emojis": ["👁️", "📦", "💬"],
+      "footer": "往下看，3 个词根示范"
+    },
+    {
+      "type": "root-card",
+      "start": 6,
+      "end": 22,
+      "emoji": "👁️",
+      "root": "spect",
+      "origin": "拉丁语 specere · 看",
+      "accent": "cyan",
+      "formulas": [
+        {"prefix": "re-", "root": "spect", "word": "respect", "meaning": "尊重 · 回头再看"},
+        {"prefix": "in-", "root": "spect", "word": "inspect", "meaning": "检查 · 往里看"},
+        {"prefix": "pro-", "root": "spect", "word": "prospect", "meaning": "前景 · 向前看"}
+      ],
+      "tagline": "记住 spect，一眼看穿一串词"
+    },
+    {
+      "type": "root-card",
+      "start": 22,
+      "end": 38,
+      "emoji": "📦",
+      "root": "port",
+      "origin": "拉丁语 portare · 搬运",
+      "accent": "purple",
+      "formulas": [
+        {"prefix": "trans-", "root": "port", "word": "transport", "meaning": "运输 · 跨地搬运"},
+        {"prefix": "ex-", "root": "port", "word": "export", "meaning": "出口 · 搬出去"},
+        {"prefix": "sup-", "root": "port", "word": "support", "meaning": "支持 · 在下面撑"}
+      ],
+      "tagline": "记住 port，搬运词全拿下"
+    },
+    {
+      "type": "root-card",
+      "start": 38,
+      "end": 54,
+      "emoji": "💬",
+      "root": "dict",
+      "origin": "拉丁语 dicere · 说",
+      "accent": "cyan",
+      "formulas": [
+        {"prefix": "pre-", "root": "dict", "word": "predict", "meaning": "预测 · 事先说"},
+        {"prefix": "contra-", "root": "dict", "word": "contradict", "meaning": "反驳 · 反着说"},
+        {"prefix": "ver-", "root": "dict", "word": "verdict", "meaning": "裁决 · 说真话"}
+      ],
+      "tagline": "记住 dict，说话词一串记"
+    },
+    {
+      "type": "outro",
+      "start": 54,
+      "end": 60,
+      "title": "词根 + 前缀 + 后缀",
+      "subtitle": "拆开单词，一眼看懂",
+      "badge": "6 周  ·  850 词  ·  6 周冲刺",
+      "emoji": "🚀",
+      "cta": "打开学习面板，开始 →",
+      "footnote": "词源来自本地词库 · 不编造"
+    }
+  ],
+  "narration": [
+    {"at": 0.7, "text": "八百五十个单词，还在死记硬背？"},
+    {"at": 3.9, "text": "试试词根拆解法：一个词根，记住一串单词。"},
+    {"at": 7.0, "text": "第一个词根 spect，意思是看。"},
+    {"at": 9.0, "text": "re 加 spect，respect，尊重。"},
+    {"at": 12.2, "text": "in 加 spect，inspect，检查。"},
+    {"at": 15.4, "text": "pro 加 spect，prospect，前景。"},
+    {"at": 19.0, "text": "记住 spect，一眼看穿一串词。"},
+    {"at": 23.0, "text": "第二个词根 port，搬运。"},
+    {"at": 25.0, "text": "trans 加 port，transport，运输。"},
+    {"at": 28.2, "text": "ex 加 port，export，出口。"},
+    {"at": 31.4, "text": "sup 加 port，support，支持。"},
+    {"at": 35.0, "text": "记住 port，搬运词全拿下。"},
+    {"at": 39.0, "text": "第三个词根 dict，说。"},
+    {"at": 41.0, "text": "pre 加 dict，predict，预测。"},
+    {"at": 44.2, "text": "contra 加 dict，contradict，反驳。"},
+    {"at": 47.4, "text": "ver 加 dict，verdict，裁决。"},
+    {"at": 51.0, "text": "记住 dict，说话词一串记。"},
+    {"at": 54.2, "text": "六周，八百五十个单词。"},
+    {"at": 56.6, "text": "拆开单词，一眼看懂。"},
+    {"at": 58.8, "text": "开始吧！"}
+  ]
+}

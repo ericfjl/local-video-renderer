@@ -41,6 +41,13 @@ def check():
     report['tools'] = tools
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     try:
+        import av_utils  # noqa: F401
+        report['shared_helpers'] = 'ok'
+    except Exception as e:
+        report['shared_helpers'] = 'missing'
+        report['ok'] = False
+        report['missing'].append('scripts/av_utils.py: ' + repr(e))
+    try:
         import render_frames as rf
         theme = rf.load_json(rf.DEFAULT_THEME)
         fonts = {k: rf.find_font_file(v) for k, v in theme.get('fonts', {}).items()}

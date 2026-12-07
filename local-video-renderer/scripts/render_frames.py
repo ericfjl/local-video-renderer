@@ -11,22 +11,19 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, features as pil_features
 
+import av_utils as av
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(os.path.dirname(HERE), 'assets')
 DEFAULT_THEME = os.path.join(ASSETS, 'theme_default.json')
 
-FONT_SEARCH_DIRS = [
-    'C:/Windows/Fonts',
-    '/usr/share/fonts/truetype',
-    '/usr/share/fonts/opentype',
-    '/Library/Fonts',
-    '/System/Library/Fonts',
-]
+# v1.2.0: recursive, three-platform font lookup (see av_utils.font_dirs)
+FONT_SEARCH_DIRS = av.font_dirs()
 
 
 def load_json(path):
-    with open(path, 'r', encoding='utf-8') as f:
-        return json.load(f)
+    """utf-8-sig tolerates BOM written by Excel / Windows Notepad."""
+    return av.load_json(path)
 
 
 def deep_merge(base, override):
@@ -40,12 +37,8 @@ def deep_merge(base, override):
 
 
 def find_font_file(names):
-    for name in names:
-        for d in FONT_SEARCH_DIRS:
-            p = os.path.join(d, name)
-            if os.path.isfile(p):
-                return p
-    return None
+    """Backward-compatible wrapper around the shared recursive font finder."""
+    return av.find_font(names)
 
 
 def build_context(spec):
@@ -142,9 +135,18 @@ def text_image(ctx, text, fkey, size, col, stroke=0, sf=None, emoji=False):
 
 
 def paste_text(ctx, img, text, xy, fkey, size, col, alpha=1.0, scale=1.0,
-               anchor='mm', stroke=0, sf=None, emoji=False):
+               anchor='mm', stroke=0, sf=None, emoji=False, max_width=None):
+    """Draw text. Optional `max_width` auto-shrinks the font to avoid overflow.
+
+    v1.2.0 addition; omitted by default so existing spec.json files render
+    byte-identically to v1.1.0.
+    """
     if alpha <= 0.005:
         return
+    if max_width and not emoji:
+        path = ctx['_font_files'].get(fkey)
+        if path:
+            size = av.fit_size(text, path, size, float(max_width))
     im = text_image(ctx, text, fkey, size, col, stroke, sf, emoji)
     if scale != 1.0:
         im = im.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))),
@@ -302,7 +304,8 @@ def scene_text(ctx, img, sc, lt, dur):
         p = seg(lt, 0.3, 1.2)
         paste_text(ctx, img, sc['title'], (W / 2, sc.get('title_y', 300)), 'cn_bold',
                    int(sc.get('title_size', 62)), color(ctx, 'cyan'),
-                   alpha=p, scale=0.8 + 0.2 * ease(p), stroke=2, sf=(0, 0, 0, 255))
+                   alpha=p, scale=0.8 + 0.2 * ease(p), stroke=2, sf=(0, 0, 0, 255),
+                   max_width=sc.get('title_max_width'))
     for i, line in enumerate(sc.get('lines', [])):
         at = float(line.get('at', 0.8 + i * 2.5))
         pp = seg(lt, at, at + 0.8)
@@ -318,7 +321,8 @@ def scene_text(ctx, img, sc, lt, dur):
         paste_text(ctx, img, txt, (W / 2 + (60 if line.get('emoji') else 0), y),
                    line.get('font', 'cn'), int(line.get('size', 44)),
                    color(ctx, line.get('color', 'white')),
-                   alpha=pp, scale=0.85 + 0.15 * ease(pp), stroke=1, sf=(0, 0, 0, 255))
+                   alpha=pp, scale=0.85 + 0.15 * ease(pp), stroke=1, sf=(0, 0, 0, 255),
+                   max_width=line.get('max_width'))
 
 
 def _mix(a, b, r):

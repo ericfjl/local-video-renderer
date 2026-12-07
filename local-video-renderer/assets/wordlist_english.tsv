@@ -1,0 +1,14 @@
+# 英语单词词表模板
+# 格式：英文<TAB>音标<TAB>中文[<TAB>英文朗读文本(可选)<TAB>中文朗读文本(可选)]
+# 以 # 开头的行为注释，视频生成时自动跳过
+# 调用：python scripts/make_study_video.py --input 本文件 --preset english --title "三年级英语"
+moon	/muːn/	月亮
+star	/stɑː(r)/	星星
+cat	/kæt/	猫
+dream	/driːm/	梦
+apple	/ˈæpl/	苹果
+banana	/bəˈnɑːnə/	香蕉
+red	/red/	红色
+blue	/bluː/	蓝色
+father	/ˈfɑːðə(r)/	爸爸
+mother	/ˈmʌðə(r)/	妈妈

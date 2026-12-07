@@ -90,7 +90,10 @@
 | 字段 | 说明 |
 |---|---|
 | title | 可选标题 |
-| lines | 文本行数组：`at`（相对场景开始的秒数）、`text`、`y`、`size`、`color`、`font`、`emoji`、`box`、`border` |
+| title_max_width | 可选，标题自动缩字号的最大像素宽度（v1.2.0；不填则与 v1.1.0 行为一致） |
+| lines | 文本行数组：`at`（相对场景开始的秒数）、`text`、`y`、`size`、`color`、`font`、`emoji`、`box`、`border`、`max_width` |
+
+`max_width` / `title_max_width` 可选：当文字按 `size` 渲染会超过该宽度时自动逐步缩小字号（下限 18px），避免长句溢出。不填则完全不改变原有渲染结果；对 emoji 行不生效。
 
 ### outro（结尾）
 
@@ -145,7 +148,9 @@
 
 ## narration
 
-数组，每项 `{"at": 秒, "text": "旁白文本"}`。`at` 必须落在对应场景时间段内；下一句出现前会按时间预算自动微调语速，避免与画面切换重叠。
+数组，每项 `{"at": 秒, "text": "旁白文本"}`，可选 `"voice": "音色名"` 覆盖顶层 `voice.name`（适合多角色对话）。`at` 必须落在对应场景时间段内；下一句出现前会按时间预算自动压缩语速，避免与画面切换重叠。
+
+v1.2.0：旁白由 `add_audio.py` 并发合成 + 失败重试，缓存按 `md5(voice|rate|text)` 内容寻址；默认 `--engine timeline` 用 numpy 时间轴混音，段数不受 Windows 命令行长度限制。需要旧行为时加 `--engine ffmpeg`（`atempo` 0.88–1.15 倍）。
 
 ## 最小示例
 

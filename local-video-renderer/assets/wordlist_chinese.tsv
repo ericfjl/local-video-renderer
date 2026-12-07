@@ -1,0 +1,13 @@
+# 语文生字词表模板
+# 格式：汉字/词<TAB>拼音<TAB>释义[<TAB>朗读文本(可选)<TAB>释义朗读(可选)]
+# 调用：python scripts/make_study_video.py --input 本文件 --preset chinese --title "三年级生字"
+天	tiān	天空
+地	dì	大地
+人	rén	人们
+山	shān	高山
+水	shuǐ	河水
+火	huǒ	火光
+木	mù	树木
+金	jīn	金属
+土	tǔ	泥土
+日	rì	太阳

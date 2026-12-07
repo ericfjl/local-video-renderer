@@ -1,0 +1,13 @@
+# 数学知识点词表模板（乘法口诀 / 公式 / 概念都适用）
+# 格式：算式/公式<TAB>读法<TAB>结果/说明[<TAB>算式朗读文本(可选)<TAB>结果朗读(可选)]
+# 调用：python scripts/make_study_video.py --input 本文件 --preset math --title "乘法口诀"
+一一得一	yī yī dé yī	1×1=1
+一二得二	yī èr dé èr	1×2=2
+二二得四	èr èr dé sì	2×2=4
+二三得六	èr sān dé liù	2×3=6
+三三得九	sān sān dé jiǔ	3×3=9
+三四十二	sān sì shí èr	3×4=12
+四四十六	sì sì shí liù	4×4=16
+四五二十	sì wǔ èr shí	4×5=20
+圆的面积	yuán de miàn jī	S=πr²
+正方形周长	zhèng fāng xíng zhōu cháng	C=4a

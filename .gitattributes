@@ -1,0 +1,12 @@
+# 统一 LF 行尾：Windows 上 core.autocrlf=true 会让工作副本变 CRLF，
+# 导致仓库 blob 与发布包 / 存证清单的字节哈希不一致。
+# .gitattributes 优先于 core.autocrlf，eol=lf 强制 checkout 也写 LF。
+* text=auto eol=lf
+
+# 明确二进制，避免 text=auto 误判
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.zip binary
+*.ttf binary
+*.ttc binary

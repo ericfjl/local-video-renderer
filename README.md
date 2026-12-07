@@ -16,6 +16,32 @@
 
 两种模式共用 `scripts/av_utils.py`（字体、TTS、混音），所以稳定性修复对两边同时生效。
 
+## 画面预览
+
+以下都是脚本**实际渲染出来的帧**（720×1280 竖屏），不是设计稿。完整动态效果见 [演示视频](examples/demo.mp4)。
+
+### 模式一：spec 分镜
+
+<table>
+  <tr>
+    <td align="center"><img src="examples/previews/mode1-intro.png" width="220" alt="开场 intro" /><br><sub>开场 · intro</sub></td>
+    <td align="center"><img src="examples/previews/mode1-root-card.png" width="220" alt="词根概念卡 root-card" /><br><sub>词根概念卡 · root-card</sub></td>
+    <td align="center"><img src="examples/previews/mode1-outro.png" width="220" alt="结尾 outro" /><br><sub>结尾 · outro</sub></td>
+  </tr>
+</table>
+
+### 模式二：整表高亮跟读
+
+<table>
+  <tr>
+    <td align="center"><img src="examples/previews/mode2-wordlist-01.png" width="220" alt="读到第 1 条" /><br><sub>读到第 1 条</sub></td>
+    <td align="center"><img src="examples/previews/mode2-wordlist-04.png" width="220" alt="读到第 4 条" /><br><sub>读到第 4 条</sub></td>
+    <td align="center"><img src="examples/previews/mode2-wordlist-10.png" width="220" alt="读到第 10 条" /><br><sub>读到第 10 条</sub></td>
+  </tr>
+</table>
+
+模式二的三张图分别是同一份 10 词词表的第 1 / 4 / 10 条：**整份清单始终一屏铺开**，只有当前条目在顶部放大发亮，进度与上下文都不会丢。
+
 ## 功能
 
 - 纯本地逐帧渲染：渐变背景、粒子、卡片、公式、彩色 emoji、进度条

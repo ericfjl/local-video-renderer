@@ -70,6 +70,11 @@
 
 字段细节见 `references/spec_schema.md`。
 
+## v1.2.1（2026-12-08）
+
+- **上架元数据补齐**：`SKILL.md` frontmatter 按 WorkBuddy 技能市场要求补上 `display_name` / `display_name_en` / `description_zh` / `description_en` / `version` / `author` / `visibility` 与中英文 `examples`（「试试这样用」三条）。纯元数据变更，脚本与渲染行为与 v1.2.0 完全一致。
+- 重新打包 `local-video-renderer.zip`（16 文件），经官方 `quick_validate.py` + `package_skill.py` 校验，包内文件与仓库源码逐字节一致。
+
 ## 安装
 
 ### 方式一：下载 zip（推荐）

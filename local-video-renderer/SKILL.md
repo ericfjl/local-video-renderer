@@ -1,6 +1,21 @@
 ---
 name: local-video-renderer
 description: 在本机用 Python/Pillow 逐帧绘制 + ffmpeg 生成竖屏动画短视频，可选 edge-tts 旁白与本地合成 BGM；也支持把词表/知识点表做成「整表一屏、读到哪条哪条放大发亮」的跟读视频。当用户要求「本地生成视频」「本地渲染短视频」「把文案/主题做成视频」「做个词根/科普动画」「把单词表/生字表/知识点做成跟读视频」「整表高亮」「离线做短视频」且不希望依赖云端视频生成服务时使用。
+display_name: 本地视频生成器
+display_name_en: Local Video Renderer
+description_zh: "在本机用 Python + Pillow + ffmpeg 逐帧渲染 720×1280 竖屏短视频。两种出片模式：按 spec.json 分镜做科普 / 教学 / 词根动画，或把词表、生字表、口诀、诗句做成「整表一屏铺开、读到哪条哪条放大发亮」的跟读视频。零积分、零 API Key、无需 GPU，只有旁白合成需要联网。"
+description_en: "Renders 720x1280 vertical videos locally with Python + Pillow + ffmpeg. Two modes: storyboard-driven explainer clips from a spec.json, or a single-screen follow-along video built from a word list where the current row enlarges and glows. No credits, no API keys, no GPU; only narration synthesis needs the network."
+version: 1.2.1
+author: ericfjl
+visibility: public
+examples_zh:
+  - 把这份三年级英语词表做成整表高亮的跟读视频，控制在 10 分钟左右
+  - 用「光合作用」做个 45 秒竖屏科普动画，带旁白和背景音乐
+  - 把这首古诗做成逐句高亮的跟读视频，用女声朗读
+examples_en:
+  - Turn this grade-3 English word list into a single-screen highlight follow-along video, about 10 minutes long
+  - Make a 45-second vertical explainer about photosynthesis with narration and background music
+  - Turn this classical Chinese poem into a line-by-line highlight video read by a female voice
 agent_created: true
 ---
 

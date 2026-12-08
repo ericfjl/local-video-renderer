@@ -9,14 +9,13 @@ version: 1.2.1
 author: ericfjl
 visibility: public
 examples_zh:
-  - 把这份三年级英语词表做成整表高亮的跟读视频，控制在 10 分钟左右
-  - 用「光合作用」做个 45 秒竖屏科普动画，带旁白和背景音乐
-  - 把这首古诗做成逐句高亮的跟读视频，用女声朗读
+  - "把这份三年级英语词表做成整表高亮的跟读视频，控制在 10 分钟左右"
+  - "用「光合作用」做个 45 秒竖屏科普动画，带旁白和背景音乐"
+  - "把这首古诗做成逐句高亮的跟读视频，用女声朗读"
 examples_en:
-  - Turn this grade-3 English word list into a single-screen highlight follow-along video, about 10 minutes long
-  - Make a 45-second vertical explainer about photosynthesis with narration and background music
-  - Turn this classical Chinese poem into a line-by-line highlight video read by a female voice
-agent_created: true
+  - "Turn this grade-3 English word list into a single-screen highlight follow-along video, about 10 minutes long"
+  - "Make a 45-second vertical explainer about photosynthesis with narration and background music"
+  - "Turn this classical Chinese poem into a line-by-line highlight video read by a female voice"
 ---
 
 # 本地视频生成
